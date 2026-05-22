@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>カテゴリ管理</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+  </head>
+
+  <body>
+
+    <header th:replace="~{fragments/layout :: header}"></header>
+
+    <main class="container">
+      <div class="toolbar">
+        <p class="page-title">Categories</p>
+        <a href="/items" class="btn btn--outline">← アイテム一覧へ</a>
+      </div>
+
+      <!-- 登録フォーム -->
+      <form action="/categories" method="post" style="margin-bottom: 32px; display:flex; gap:8px;">
+        <input class="form-control" type="text" name="name" placeholder="カテゴリ名を入力" required style="max-width:300px;" />
+        <button type="submit" class="btn btn--primary">追加</button>
+      </form>
+
+      <!-- カテゴリ一覧 -->
+      <div th:if="${#lists.isEmpty(categories)}" style="font-size:13px; color:#888;">
+        カテゴリがまだ登録されていません
+      </div>
+
+      <table th:unless="${#lists.isEmpty(categories)}" style="width:100%; border-collapse:collapse;">
+        <thead>
+          <tr style="border-bottom:1px solid var(--color-border);">
+            <th style="padding:10px 0; font-size:11px; font-weight:400;
+                           letter-spacing:.1em; text-transform:uppercase;
+                           color:#888; text-align:left;">Name</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr th:each="category : ${categories}" style="border-bottom:1px solid var(--color-border);">
+            <td style="padding:12px 0; font-size:14px;" th:text="${category.name}"></td>
+            <td style="text-align:right;">
+              <form th:action="@{/categories/{id}/delete(id=${category.id})}" method="post" class="delete-form">
+                <button type="submit" class="btn btn--danger">削除</button>
+              </form>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </main>
+
+    <script th:src="@{/js/main.js}"></script>
+  </body>
+
+</html>

@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+  <body>
+    <header th:fragment="header" class="site-header">
+      <div class="container site-header__inner">
+        <a href="/items" class="site-title">Wish Closet</a>
+        <nav style="display: flex; gap: 8px;">
+          <a href="/categories" class="btn btn--outline btn--sm">Categories</a>
+          <a href="/tags" class="btn btn--outline btn--sm">Tags</a>
+        </nav>
+      </div>
+    </header>
+  </body>
+
+</html>

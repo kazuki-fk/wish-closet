@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>アイテム登録・編集</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+  </head>
+
+  <body>
+
+    <header th:replace="~{fragments/layout :: header}"></header>
+
+    <main class="container">
+      <p class="page-title" th:text="${item != null ? 'Edit Item' : 'New Item'}"></p>
+
+      <form class="form-container" th:action="${item != null ? '/items/' + item.id + '/update' : '/items'}"
+        method="post" enctype="multipart/form-data">
+
+        <div class="form-group">
+          <label class="form-label">アイテム名 *</label>
+          <input class="form-control" type="text" name="name" th:value="${item?.name}" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label">ブランド</label>
+          <input class="form-control" type="text" name="brand" th:value="${item?.brand}" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">価格</label>
+          <input class="form-control" type="number" name="price" th:value="${item?.price}" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">URL</label>
+          <input class="form-control" type="url" name="url" th:value="${item?.url}" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">メモ</label>
+          <textarea class="form-control form-textarea" name="memo" th:text="${item?.memo}"></textarea>
+        </div>
+        <div class="form-group">
+          <label class="form-label">優先度</label>
+          <select class="form-select" name="priority">
+            <option th:each="p : ${priorities}" th:value="${p}" th:text="${p.displayName}"
+              th:selected="${item?.priority == p}">
+            </option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">ステータス</label>
+          <select class="form-select" name="status">
+            <option th:each="s : ${statuses}" th:value="${s}" th:text="${s.displayName}"
+              th:selected="${item?.status == s}">
+            </option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">カテゴリ</label>
+          <select class="form-select" name="categoryId">
+            <option value="">未選択</option>
+            <option th:each="c : ${categories}" th:value="${c.id}" th:text="${c.name}"
+              th:selected="${item?.category?.id == c.id}">
+            </option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">タグ</label>
+          <div class="form-checkbox-group">
+            <label th:each="t : ${tags}" class="form-checkbox-label">
+              <input type="checkbox" name="tagIds" th:value="${t.id}"
+                th:checked="${item?.tags != null && item.tags.contains(t)}" />
+              <span th:text="${t.name}"></span>
+            </label>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">画像</label>
+          <input class="form-control" type="file" name="imageFile" accept="image/*" />
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn--primary" th:text="${item != null ? '更新する' : '登録する'}"></button>
+          <a href="/items" class="btn btn--outline">キャンセル</a>
+        </div>
+      </form>
+    </main>
+
+    <script th:src="@{/js/main.js}"></script>
+  </body>
+
+</html>

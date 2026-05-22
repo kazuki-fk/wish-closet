@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>タグ管理</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+  </head>
+
+  <body>
+
+    <header th:replace="~{fragments/layout :: header}"></header>
+
+    <main class="container">
+      <div class="toolbar">
+        <p class="page-title">Tags</p>
+        <a href="/items" class="btn btn--outline">← アイテム一覧へ</a>
+      </div>
+
+      <!-- 登録フォーム -->
+      <form action="/tags" method="post" style="margin-bottom: 32px; display:flex; gap:8px;">
+        <input class="form-control" type="text" name="name" placeholder="タグ名を入力" required style="max-width:300px;" />
+        <button type="submit" class="btn btn--primary">追加</button>
+      </form>
+
+      <!-- タグ一覧 -->
+      <div th:if="${#lists.isEmpty(tags)}" style="font-size:13px; color:#888;">
+        タグがまだ登録されていません
+      </div>
+
+      <div th:unless="${#lists.isEmpty(tags)}" style="display:flex; flex-wrap:wrap; gap:8px;">
+        <div th:each="tag : ${tags}" style="display:flex; align-items:center; gap:8px;
+                    border:1px solid var(--color-border);
+                    padding:6px 12px;">
+          <span style="font-size:13px;" th:text="${tag.name}"></span>
+          <form th:action="@{/tags/{id}/delete(id=${tag.id})}" method="post" class="delete-form">
+            <button type="submit" class="btn btn--danger" style="padding:2px 8px; font-size:10px;">×</button>
+          </form>
+        </div>
+      </div>
+    </main>
+
+    <script th:src="@{/js/main.js}"></script>
+  </body>
+
+</html>

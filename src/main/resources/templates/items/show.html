@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+  <head>
+    <meta charset="UTF-8">
+    <title th:text="${item.name}">アイテム詳細</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+  </head>
+
+  <body>
+
+    <header th:replace="~{fragments/layout :: header}"></header>
+
+    <main class="container">
+      <div class="detail-layout">
+        <div>
+          <img th:if="${item.imagePath != null}" th:src="@{/uploads/{path}(path=${item.imagePath})}"
+            class="detail-image" th:alt="${item.name}" />
+          <div th:if="${item.imagePath == null}" class="detail-image--placeholder">NO IMAGE</div>
+        </div>
+
+        <div class="detail-info">
+          <p class="detail-info__brand" th:text="${item.brand ?: '-'}"></p>
+          <h1 class="detail-info__name" th:text="${item.name}"></h1>
+          <p class="detail-info__price" th:text="${item.price != null ? '¥' + item.price : '-'}"></p>
+
+          <table class="detail-info__table">
+            <tr>
+              <th>優先度</th>
+              <td th:text="${item.priority.displayName}"></td>
+            </tr>
+            <tr>
+              <th>ステータス</th>
+              <td th:text="${item.status.displayName}"></td>
+            </tr>
+            <tr>
+              <th>カテゴリ</th>
+              <td th:text="${item.category != null ? item.category.name : '-'}"></td>
+            </tr>
+            <tr>
+              <th>タグ</th>
+              <td>
+                <span th:each="tag : ${item.tags}" class="badge" th:text="${tag.name}"></span>
+              </td>
+            </tr>
+            <tr>
+              <th>URL</th>
+              <td>
+                <a th:if="${item.url != null}" th:href="${item.url}" th:text="${item.url}" target="_blank"></a>
+                <span th:if="${item.url == null}">-</span>
+              </td>
+            </tr>
+            <tr>
+              <th>メモ</th>
+              <td th:text="${item.memo ?: '-'}"></td>
+            </tr>
+            <tr>
+              <th>登録日</th>
+              <td th:text="${#temporals.format(item.createdAt, 'yyyy/MM/dd')}"></td>
+            </tr>
+          </table>
+
+          <div class="detail-info__actions">
+            <a th:href="@{/items/{id}/edit(id=${item.id})}" class="btn btn--primary">編集</a>
+            <a href="/items" class="btn btn--outline">一覧に戻る</a>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <script th:src="@{/js/main.js}"></script>
+  </body>
+
+</html>
